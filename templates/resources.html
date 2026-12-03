@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Resources · {{ site.title }}{% endblock %}
+
+{% block content %}
+    <div class="head">
+        <h1>Deploy your own</h1>
+        <div class="meta"><span>about 5 minutes</span></div>
+    </div>
+
+    <section class="panel">
+        <div class="panel-head"><span class="label">1 · Copy the repository</span><span class="note"><a href="{{ site.repo_url }}">open on GitHub</a></span></div>
+        <div class="panel-body"><p>Click <b>Use this template</b> on GitHub to create your own copy of <code>{{ site.repo_url }}</code>.</p></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><span class="label">2 · Connect the Laravel Cloud MCP</span><span class="note"><a href="https://laravel.com/cloud/docs/mcp-server">setup guide</a></span></div>
+        <div class="panel-body">
+            <p>Add the Laravel Cloud MCP server to Claude, Cursor or any MCP client and authorize it for your organization. In Claude Code:</p>
+            <div class="copy"><pre id="mcp">claude mcp add --transport http laravel-cloud https://cloud.laravel.com/mcp</pre><button type="button" data-copy="mcp">Copy</button></div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><span class="label">3 · Paste this prompt</span><span class="note">fill in your GitHub username</span></div>
+        <div class="panel-body"><div class="copy"><pre id="prompt">{{ site.prompt }}</pre><button type="button" data-copy="prompt">Copy</button></div></div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head"><span class="label">Docs</span></div>
+        <div class="panel-body">
+            <ul class="links">
+                {% for doc in site.docs %}<li><a href="{{ doc.url }}">{{ doc.label }}</a><span>{{ doc.note }}</span></li>{% endfor %}
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        document.querySelectorAll("[data-copy]").forEach((button) => {
+            button.addEventListener("click", async () => {
+                await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).innerText);
+                button.textContent = "Copied";
+                setTimeout(() => (button.textContent = "Copy"), 1500);
+            });
+        });
+    </script>
+{% endblock %}

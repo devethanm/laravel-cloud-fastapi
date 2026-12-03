@@ -1,0 +1,112 @@
+/* laravel-cloud starter: shared stylesheet.
+   Each page sets two variables on <body>: --accent (brand color) and --on-accent (text on it). */
+
+:root {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --soft: #fafafa;
+  --accent: #0a0a0a;
+  --on-accent: #ffffff;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0a0a0a; --fg: #fafafa; --muted: #8a8a8a; --line: #262626; --soft: #111111; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--fg); }
+body { font: 14px/1.5 var(--sans); -webkit-font-smoothing: antialiased; border-top: 3px solid var(--accent); min-height: 100vh; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line); }
+a:hover { text-decoration-color: currentColor; }
+code { font: 12px/1.6 var(--mono); }
+
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 24px 64px; }
+
+/* Top bar + tabs */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 56px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font: 600 13px var(--mono); text-decoration: none; }
+.brand img { width: 20px; height: 20px; }
+.tabs { display: flex; gap: 24px; height: 100%; }
+.tabs a { display: flex; align-items: center; height: 100%; font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+
+/* Home hero: the one place the brand color fills */
+.hero { margin-top: 32px; background: var(--accent); color: var(--on-accent); padding: 48px 40px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.hero h1 { font-size: 44px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; }
+.hero p { margin-top: 14px; font-size: 16px; max-width: 520px; opacity: 0.9; }
+.hero .mark { width: 112px; height: 112px; background: #fff; display: grid; place-items: center; }
+.hero .mark img { width: 72px; height: 72px; }
+.actions { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; padding: 9px 16px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid currentColor; }
+.btn.solid { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
+
+/* Fact strip under the hero */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 24px; }
+.facts > div { padding: 14px 18px; border: 1px solid var(--line); border-left: 0; }
+.facts dd { font: 600 13px/1.5 var(--mono); margin-top: 4px; word-break: break-word; }
+
+/* Labels */
+.label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Page heading for Performance / Resources */
+.head { padding: 32px 0 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.head h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.meta { font: 12px/1.4 var(--mono); color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+.meta b { color: var(--fg); font-weight: 600; }
+
+/* Stat grid */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--line); margin-top: 24px; }
+.stat { padding: 16px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-top: 1px solid var(--line); margin-top: -1px; }
+.value { font: 700 32px/1.1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; margin-top: 6px; }
+.unit { font-size: 13px; font-weight: 500; color: var(--muted); margin-left: 4px; letter-spacing: 0; }
+.value.off { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; padding: 9px 0 5px; }
+
+/* Panels */
+.panel { margin-top: 24px; border: 1px solid var(--line); }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--soft); }
+.panel-head .label { color: var(--fg); }
+.panel-head .note { font-size: 12px; color: var(--muted); }
+.panel-body { padding: 16px 18px; }
+.panel-body p { color: var(--muted); max-width: 640px; }
+.panel-body p + p, .panel-body p + pre, .panel-body pre + p { margin-top: 10px; }
+
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 6px 24px; font: 13px/1.5 var(--mono); font-variant-numeric: tabular-nums; }
+.kv dt { color: var(--muted); }
+.kv dd { font-weight: 600; }
+
+pre { font: 12px/1.6 var(--mono); background: var(--soft); border: 1px solid var(--line); padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+
+/* Copyable prompt */
+.copy { position: relative; }
+.copy pre { padding-right: 84px; }
+.copy button { position: absolute; top: 8px; right: 8px; font: 600 11px var(--sans); letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 10px; background: var(--bg); color: var(--fg); border: 1px solid var(--line); cursor: pointer; }
+.copy button:hover { border-color: var(--fg); }
+
+/* Link list */
+.links { list-style: none; }
+.links li { display: grid; grid-template-columns: 180px 1fr; gap: 16px; padding: 10px 0; border-top: 1px solid var(--line); }
+.links li:first-child { border-top: 0; padding-top: 0; }
+.links span { color: var(--muted); }
+
+.foot { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--muted); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+/* Near-black brand colors (data-ink on <body>) would vanish in dark mode. */
+@media (prefers-color-scheme: dark) {
+  body[data-ink] { border-top-color: var(--fg); }
+  body[data-ink] .tabs a[aria-current="page"] { border-bottom-color: var(--fg); }
+  body[data-ink] .hero { outline: 1px solid var(--line); }
+}
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; padding: 32px 24px; }
+  .hero h1 { font-size: 32px; }
+  .hero .mark { display: none; }
+  .grid, .facts { grid-template-columns: 1fr 1fr; }
+  .tabs { gap: 14px; }
+  .links li { grid-template-columns: 1fr; gap: 2px; }
+}

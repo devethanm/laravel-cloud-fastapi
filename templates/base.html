@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ site.title }}{% endblock %}</title>
+    <meta name="description" content="{{ site.tagline }}">
+    <link rel="icon" href="{{ static }}/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ static }}/demo.css">
+</head>
+<body style="--accent: {{ site.accent }}; --on-accent: {{ site.on_accent }}">
+<main class="wrap">
+    <header class="bar">
+        <a class="brand" href="/"><img src="{{ static }}/icon.svg" alt="">{{ site.repo }}</a>
+        <nav class="tabs">
+            <a href="/"{% if tab == "home" %} aria-current="page"{% endif %}>Home</a>
+            <a href="/performance"{% if tab == "performance" %} aria-current="page"{% endif %}>Performance</a>
+            <a href="/resources"{% if tab == "resources" %} aria-current="page"{% endif %}>Resources</a>
+        </nav>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="foot">
+        <span>{{ env }}@{{ commit }} · {{ host }}</span>
+        <a href="{{ site.repo_url }}">source on GitHub</a>
+    </footer>
+</main>
+</body>
+</html>

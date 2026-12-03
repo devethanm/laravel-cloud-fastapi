@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Performance · {{ site.title }}{% endblock %}
+
+{% block content %}
+    {% set s = status %}{% set t = status.timings_ms %}
+    <div class="head">
+        <h1>Performance</h1>
+        <div class="meta"><span>measured on this request</span><span>python <b>{{ s.runtime_version }}</b></span><span>fastapi <b>{{ s.framework_version }}</b></span></div>
+    </div>
+
+    <section class="grid">
+        <div class="stat"><div class="label">request</div><div class="value">{{ t.request }}<span class="unit">ms</span></div></div>
+        <div class="stat"><div class="label">db round trip</div>{% if t.db is not none %}<div class="value">{{ t.db }}<span class="unit">ms</span></div>{% else %}<div class="value off">{{ s.database }}</div>{% endif %}</div>
+        <div class="stat"><div class="label">cache round trip</div>{% if t.cache is not none %}<div class="value">{{ t.cache }}<span class="unit">ms</span></div>{% else %}<div class="value off">{{ s.cache }}</div>{% endif %}</div>
+        <div class="stat"><div class="label">memory (rss)</div><div class="value">{{ s.memory_rss_mb }}<span class="unit">MB</span></div></div>
+        <div class="stat"><div class="label">uptime</div><div class="value">{{ s.uptime_s }}<span class="unit">s</span></div></div>
+        <div class="stat"><div class="label">visits</div>{% if s.visits is not none %}<div class="value">{{ s.visits }}</div>{% else %}<div class="value off">needs a database</div>{% endif %}</div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-head">
+            <span class="label">async I/O with asyncio.gather</span>
+            <span class="note">10 × <code>select pg_sleep(0.05)</code> awaited together · <a href="/docs">OpenAPI docs</a></span>
+        </div>
+        <div class="panel-body">
+            {% if s.accent %}
+            <dl class="kv">
+                <dt>wall time</dt><dd>{{ s.accent.wall_ms }} ms</dd>
+                <dt>sum of individual queries</dt><dd>{{ s.accent.summed_ms }} ms</dd>
+                <dt>effective concurrency</dt><dd>{{ s.accent.speedup }}×</dd>
+            </dl>
+            {% else %}
+            <p>Attach a database to watch ten queries run concurrently on one event loop.</p>
+            {% endif %}
+        </div>
+    </section>
+
+    {% if s.errors %}<section class="panel"><div class="panel-head"><span class="label">errors</span></div><div class="panel-body"><pre>{% for e in s.errors %}{{ e }}
+{% endfor %}</pre></div></section>{% endif %}
+{% endblock %}

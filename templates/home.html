@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section class="hero">
+        <div>
+            <h1>{{ site.title }}</h1>
+            <p>{{ site.tagline }} Deploy your own copy in a few minutes.</p>
+            <div class="actions">
+                <a class="btn solid" href="/resources">Deploy your own</a>
+                <a class="btn" href="{{ site.repo_url }}">View source</a>
+            </div>
+        </div>
+        <div class="mark"><img src="{{ static }}/icon.svg" alt="{{ site.name }}"></div>
+    </section>
+
+    <dl class="facts">
+        <div><dt class="label">Runtime</dt><dd>{{ runtime }}</dd></div>
+        {% for fact in site.facts %}<div><dt class="label">{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div>{% endfor %}
+    </dl>
+{% endblock %}

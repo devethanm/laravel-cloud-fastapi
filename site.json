@@ -1,0 +1,53 @@
+{
+  "slug": "fastapi",
+  "repo": "laravel-cloud-fastapi",
+  "repo_url": "https://github.com/devethanm/laravel-cloud-fastapi",
+  "name": "FastAPI",
+  "title": "FastAPI on Laravel Cloud",
+  "tagline": "A minimal async FastAPI app, served by Uvicorn and configured the way you'd run it in production.",
+  "accent": "#009688",
+  "on_accent": "#0a0a0a",
+  "facts": [
+    {
+      "label": "Start command",
+      "value": "uvicorn main:app --host :: --port $PORT"
+    },
+    {
+      "label": "Health check",
+      "value": "/up"
+    }
+  ],
+  "prompt": "Deploy my copy of the FastAPI starter to Laravel Cloud using the Laravel Cloud MCP.\n\nRepository: <your-github-username>/laravel-cloud-fastapi (branch main)\n\n1. List my Laravel Cloud organizations. If there is more than one, ask me which to use.\n2. Create an application named \"laravel-cloud-fastapi\" from the repository, in the region closest to me (ask if you are unsure). Keep the build and start commands Laravel Cloud pre-fills.\n3. Point the app instance's startup and readiness health checks at /up.\n4. Ask me whether I also want a database and cache. If I do, create a Serverless Postgres database and a Laravel Valkey cache in the same region, smallest sizes with hibernation on, and attach both to the environment.\n5. Deploy, follow the deployment until it finishes, and give me the URL. If it fails, read the deployment logs and tell me what went wrong.",
+  "docs": [
+    {
+      "label": "Laravel Cloud MCP",
+      "url": "https://laravel.com/cloud/docs/mcp-server",
+      "note": "connect Claude, Cursor or any MCP client"
+    },
+    {
+      "label": "FastAPI deploy guide",
+      "url": "https://laravel.com/cloud/docs/deploy-guides/python",
+      "note": "how Cloud builds, starts and configures this app"
+    },
+    {
+      "label": "Python runtime",
+      "url": "https://laravel.com/cloud/docs/runtimes#python",
+      "note": "supported versions and how Cloud detects them"
+    },
+    {
+      "label": "Base image",
+      "url": "https://laravel.com/cloud/docs/base-images#python",
+      "note": "system packages available at build and run time"
+    },
+    {
+      "label": "Build add-ons",
+      "url": "https://laravel.com/cloud/docs/build-add-ons",
+      "note": "extra packages such as ffmpeg or imagemagick"
+    },
+    {
+      "label": "Databases & caches",
+      "url": "https://laravel.com/cloud/docs/resources/databases/postgres",
+      "note": "Serverless Postgres, MySQL and Valkey"
+    }
+  ]
+}
